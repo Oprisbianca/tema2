@@ -1,0 +1,99 @@
+elevi = ["Ana", "Bogdan", "Carmen", "Darius", "Elena"]
+note = [9, 7, 10, 4, 8]
+
+elev_nou = "Felix"
+nota_elev_nou = 6
+elev_de_sters = "Darius"
+
+interogari_nume = ["Ana", "Mara", "Elena", "stop"]
+
+for i in range(len(elevi)):
+    print(elevi[i], "are nota", note[i])
+
+nota_max = note[0]
+nota_min = note[0]
+poz_max = 0
+poz_min = 0
+
+for i in range(1, len(note)):
+    if note[i] > nota_max:
+        nota_max = note[i]
+        poz_max = i
+    if note[i] < nota_min:
+        nota_min = note[i]
+        poz_min = i
+
+print(nota_max, elevi[poz_max])
+print(nota_min, elevi[poz_min])
+
+suma = 0
+for i in range(len(note)):
+    suma = suma + note[i]
+
+media = suma / len(note)
+print(round(media, 2))
+
+for i in range(len(note)):
+    if note[i] >= 5:
+        print(elevi[i])
+
+for i in range(len(note)):
+    if note[i] < 10:
+        note[i] = note[i] + 1
+
+elevi = elevi + [elev_nou]
+note = note + [nota_elev_nou]
+
+poz = -1
+for i in range(len(elevi)):
+    if elevi[i] == elev_de_sters:
+        poz = i
+
+if poz != -1:
+    elevi_nou = []
+    note_nou = []
+    for i in range(len(elevi)):
+        if i != poz:
+            elevi_nou = elevi_nou + [elevi[i]]
+            note_nou = note_nou + [note[i]]
+    elevi = elevi_nou
+    note = note_nou
+
+for i in range(len(elevi)):
+    print(elevi[i], "are nota", note[i])
+
+i = 0
+while interogari_nume[i] != "stop":
+    gasit = False
+    for j in range(len(elevi)):
+        if interogari_nume[i] == elevi[j]:
+            print(elevi[j], note[j])
+            gasit = True
+    if gasit == False:
+        print(interogari_nume[i], "nu exista")
+    i = i + 1
+
+promovati = 0
+respinsi = 0
+
+for i in range(len(note)):
+    if note[i] >= 5:
+        promovati = promovati + 1
+    else:
+        respinsi = respinsi + 1
+
+print(promovati)
+print(respinsi)
+
+suma = 0
+nr = 0
+
+for i in range(len(note)):
+    if note[i] >= 5:
+        suma = suma + note[i]
+        nr = nr + 1
+
+if nr > 0:
+    print(round(suma / nr, 2))
+else:
+    print("nu exista")
